@@ -354,12 +354,12 @@
      ====================================================================== */
   const PHOTOS = [
     { src: "images/limited1.jpg", caption: "[Photo 1 — caption text]",  alt: "[Description of photo 1]" },
-    { src: "images/limited1.jpg", caption: "[Photo 2 — caption text]",  alt: "[Description of photo 2]" },
-    { src: "images/limited1.jpg", caption: "[Photo 3 — caption text]",  alt: "[Description of photo 3]" },
-    { src: "images/limited1.jpg", caption: "[Photo 4 — caption text]",  alt: "[Description of photo 4]" },
-    { src: "images/limited1.jpg", caption: "[Photo 5 — caption text]",  alt: "[Description of photo 5]" },
-    { src: "images/limited1.jpg", caption: "[Photo 6 — caption text]",  alt: "[Description of photo 6]" },
-    { src: "images/limited1.jpg", caption: "[Photo 7 — caption text]",  alt: "[Description of photo 7]" },
+    { src: "images/limited2.jpg", caption: "[Photo 2 — caption text]",  alt: "[Description of photo 2]" },
+    { src: "images/limited3.jpg", caption: "[Photo 3 — caption text]",  alt: "[Description of photo 3]" },
+    { src: "images/limited4.jpg", caption: "[Photo 4 — caption text]",  alt: "[Description of photo 4]" },
+    { src: "images/limited5.jpg", caption: "[Photo 5 — caption text]",  alt: "[Description of photo 5]" },
+    { src: "images/limited6.jpg", caption: "[Photo 6 — caption text]",  alt: "[Description of photo 6]" },
+    { src: "images/limited7.jpg", caption: "[Photo 7 — caption text]",  alt: "[Description of photo 7]" },
   
   ];
 
@@ -367,6 +367,10 @@
   const SCAN_DURATION = 2600;   // how long the scanner light takes to cross a photo
   const FADE_OUT      = 450;    // how quickly the previous slide fades away
 
+ /* If a visitor has "Reduce motion" turned on in their computer/phone settings,
+     should the scan be replaced with a simple fade?
+     false = always show the scanner light (default)   true = fade for those visitors */
+  const RESPECT_REDUCE_MOTION = false;
   /* ====================================================================== */
 
   (() => {
@@ -376,6 +380,7 @@
     const counterEl = document.getElementById("counter");
     const prevBtn   = document.getElementById("prev");
     const nextBtn   = document.getElementById("next");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     const pad = n => String(n).padStart(2, "0");
 
