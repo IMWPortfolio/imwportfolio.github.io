@@ -380,8 +380,9 @@
     const counterEl = document.getElementById("counter");
     const prevBtn   = document.getElementById("prev");
     const nextBtn   = document.getElementById("next");
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-
+    const reduceMotion = RESPECT_REDUCE_MOTION
+      ? window.matchMedia("(prefers-reduced-motion: reduce)")
+      : { matches: false };
     const pad = n => String(n).padStart(2, "0");
 
     // ---- Build photo slides ------------------------------------------------
