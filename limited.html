@@ -4,34 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-  <!-- PLACEHOLDER: page title + description (shown in browser tab / link previews) -->
   <title>Limited — Ian Wyatt</title>
-  <meta name="description" content="Limited — a series of ceramic works photographed on a flatbed scanner by Ian Wyatt.">
+  <meta name="Limited" content="Limited — a series of ceramic works photographed on a flatbed scanner by Ian Wyatt.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 
   <style>
-    /* ------------------------------------------------------------------
-       SETTINGS YOU MAY WANT TO TWEAK
-       ------------------------------------------------------------------ */
-    :root {
-      --bg:        #0a0a0a;           /* page background */
-      --ink:       #e9e5dd;           /* main text (warm off-white) */
-      --muted:     #8d887f;           /* captions, small text */
-      --faint:     #2c2a27;           /* hairlines */
-
-      /* Landscape shape of the carousel area (width / height).
-         Set this to match your scans: US Letter landscape ≈ 1.294, A4 landscape ≈ 1.414.
-         Each photo is still shown whole at its own true proportions. */
+      :root {
+      --bg:        #0a0a0a;
+      --ink:       #e9e5dd;
+      --muted:     #8d887f;
+      --faint:     #2c2a27;
       --stage-ratio: 1.414;
-
-      /* Scanner light colour */
       --scan-core: #f7fffc;
       --scan-glow: rgba(170, 255, 225, 0.55);
       --scan-haze: rgba(205, 255, 238, 0.30);
-
       --pad: clamp(10px, 2vw, 28px);
       --display: "Cormorant Garamond", "Cormorant", Georgia, "Times New Roman", serif;
       --text:    "EB Garamond", Garamond, Georgia, "Times New Roman", serif;
@@ -48,9 +37,6 @@
       text-rendering: optimizeLegibility;
     }
 
-    /* ------------------------------------------------------------------
-       VIEWER (caption line + carousel + counter) — fills the first screen
-       ------------------------------------------------------------------ */
     .viewer {
       min-height: 100vh;
       min-height: 100svh;
@@ -61,7 +47,6 @@
       gap: clamp(6px, 1.1vh, 14px);
     }
 
-    /* Line of text directly above the carousel (changes per photo) */
     .caption {
       min-height: 1.7em;
       text-align: center;
@@ -77,12 +62,11 @@
       position: relative;
       width: 100%;
       aspect-ratio: var(--stage-ratio);
-      /* leave room for the caption line and the counter row */
       max-height: calc(100vh  - 2 * var(--pad) - 4.4rem);
       max-height: calc(100svh - 2 * var(--pad) - 4.4rem);
       container-type: size;
       overflow: hidden;
-      touch-action: pan-y;          /* horizontal swipes go to the carousel, vertical scroll still works */
+      touch-action: pan-y;
       -webkit-user-select: none;
       user-select: none;
     }
@@ -97,7 +81,6 @@
     .slide.is-active  { visibility: visible; z-index: 2; }
     .slide.is-leaving { visibility: visible; z-index: 1; }
 
-    /* ---------- Title slide ---------- */
     .title-card { text-align: center; padding: 0 1rem; }
     .title-card > * { animation: rise 1.6s cubic-bezier(.2,.7,.2,1) both; }
     .title-card > :nth-child(2) { animation-delay: .35s; }
@@ -133,15 +116,14 @@
       to   { opacity: 1; transform: none; }
     }
 
-    /* ---------- Photo slides ---------- */
     .frame {
-      --ar: 1.414;                                   /* replaced automatically with the real image proportions */
+      --ar: 1.414;
       position: relative;
       aspect-ratio: var(--ar);
-      width: min(100cqw, 100cqh * var(--ar));        /* largest size that fits, never cropped */
+      width: min(100cqw, 100cqh * var(--ar));
     }
 
-    .print {                                         /* the part that gets "scanned in" */
+    .print {
       position: absolute;
       inset: 0;
       overflow: hidden;
@@ -154,7 +136,6 @@
       -webkit-user-drag: none;
     }
 
-    /* Placeholder shown only while an image file is missing */
     .placeholder {
       position: absolute;
       inset: 0;
@@ -173,7 +154,6 @@
     .frame.is-missing .placeholder { display: grid; }
     .frame.is-missing img { visibility: hidden; }
 
-    /* Scanner light: moving tracks that span the full frame */
     .track {
       position: absolute;
       inset: 0;
@@ -181,7 +161,7 @@
       opacity: 0;
       will-change: transform, opacity;
     }
-    /* soft overexposed haze trailing just behind the light (on the revealed side) */
+
     .track--haze::before {
       content: "";
       position: absolute;
@@ -190,7 +170,7 @@
       background: linear-gradient(to right, var(--scan-haze), rgba(205,255,238,0.06) 45%, transparent);
       mix-blend-mode: screen;
     }
-    /* the light bar itself */
+
     .track--beam::before {
       content: "";
       position: absolute;
@@ -206,7 +186,7 @@
         0 0 120px 30px rgba(130, 255, 210, 0.07);
     }
 
-    /* ---------- Arrows ---------- */
+
     .nav {
       position: absolute;
       top: 50%;
@@ -233,7 +213,6 @@
     .nav[aria-disabled="true"] { opacity: 0; pointer-events: none; }
     @media (hover: none) { .nav { opacity: .6; } }
 
-    /* ---------- Row under the carousel ---------- */
     .meta {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
@@ -255,9 +234,6 @@
     }
     .to-statement:hover, .to-statement:focus-visible { opacity: 1; }
 
-    /* ------------------------------------------------------------------
-       ARTIST STATEMENT
-       ------------------------------------------------------------------ */
     .statement {
       max-width: 38rem;
       margin: 0 auto;
@@ -296,23 +272,18 @@
   <main>
     <section class="viewer" aria-label="Limited — image series">
 
-      <!-- Line of text above the carousel. Filled in from each photo's "caption" below. -->
       <p class="caption is-hidden" id="caption" aria-live="polite"></p>
 
       <div class="stage" id="stage" role="region" aria-roledescription="carousel" aria-label="Limited">
         <div class="slides" id="slides">
-
-          <!-- ===== TITLE SLIDE ===== -->
           <div class="slide slide--title is-active" role="group" aria-roledescription="slide" aria-label="Title">
             <div class="title-card">
-              <h1 class="title">Limited</h1>                              <!-- PLACEHOLDER: project title -->
+              <h1 class="title">Limited</h1>
               <div class="rule" aria-hidden="true"></div>
-              <p class="byline">[Your Name]</p>                            <!-- PLACEHOLDER -->
-              <p class="context">[Final Project · Program / School · 2026]</p>  <!-- PLACEHOLDER -->
+              <p class="byline">Ian Wyatt</p>
+              <p class="context">2026</p>
             </div>
           </div>
-
-          <!-- Photo slides are built automatically from the PHOTOS list in the script below. -->
         </div>
 
         <button class="nav nav--prev" id="prev" type="button" aria-label="Previous" aria-disabled="true">
@@ -329,49 +300,31 @@
       </div>
     </section>
 
-    <!-- ===== ARTIST STATEMENT (PLACEHOLDER) ===== -->
     <section class="statement" id="statement">
       <h2>Artist Statement</h2>
-      <p>[Artist statement, paragraph one. Replace this text with your own. Each &lt;p&gt; tag is one paragraph; add or remove as many as you need.]</p>
-      <p>[Paragraph two. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.]</p>
-      <p>[Paragraph three. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.]</p>
+      <p></p>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>
+      <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
     </section>
   </main>
 
-  <footer>[Your Name] · [Program / School] · 2026</footer>  <!-- PLACEHOLDER -->
-
   <script>
-  /* ======================================================================
-     PHOTOS — PLACEHOLDERS
-     ----------------------------------------------------------------------
-     • Put your scans in a folder called "images" next to this file.
-     • One entry per photo, in display order (up to 10). Delete entries
-       you don't need — the carousel and counter adjust automatically.
-     • src     = path to the image file
-     • caption = the line of text shown directly above the carousel
-     • alt     = short description for screen readers
-     Until a file exists, a dark placeholder panel is shown in its place.
-     ====================================================================== */
+
   const PHOTOS = [
-    { src: "images/limited1.jpg", caption: "[Photo 1 — caption text]",  alt: "[Description of photo 1]" },
-    { src: "images/limited2.jpg", caption: "[Photo 2 — caption text]",  alt: "[Description of photo 2]" },
-    { src: "images/limited3.jpg", caption: "[Photo 3 — caption text]",  alt: "[Description of photo 3]" },
-    { src: "images/limited4.jpg", caption: "[Photo 4 — caption text]",  alt: "[Description of photo 4]" },
-    { src: "images/limited5.jpg", caption: "[Photo 5 — caption text]",  alt: "[Description of photo 5]" },
-    { src: "images/limited6.jpg", caption: "[Photo 6 — caption text]",  alt: "[Description of photo 6]" },
-    { src: "images/limited7.jpg", caption: "[Photo 7 — caption text]",  alt: "[Description of photo 7]" },
+    { src: "images/limited1.jpg", alt: "limited1" },
+    { src: "images/limited2.jpg", alt: "limited2" },
+    { src: "images/limited3.jpg", alt: "limited3" },
+    { src: "images/limited4.jpg", alt: "limited4" },
+    { src: "images/limited5.jpg", alt: "limited5" },
+    { src: "images/limited6.jpg", alt: "limited6" },
+    { src: "images/limited7.jpg", alt: "limited7" },
   
   ];
 
-  /* Timing (milliseconds) */
-  const SCAN_DURATION = 2600;   // how long the scanner light takes to cross a photo
-  const FADE_OUT      = 450;    // how quickly the previous slide fades away
+  const SCAN_DURATION = 2600;   // scan light speed (in milliseconds)
+  const FADE_OUT      = 450;    // fade speed
 
- /* If a visitor has "Reduce motion" turned on in their computer/phone settings,
-     should the scan be replaced with a simple fade?
-     false = always show the scanner light (default)   true = fade for those visitors */
   const RESPECT_REDUCE_MOTION = false;
-  /* ====================================================================== */
 
   (() => {
     const slidesEl  = document.getElementById("slides");
@@ -385,7 +338,7 @@
       : { matches: false };
     const pad = n => String(n).padStart(2, "0");
 
-    // ---- Build photo slides ------------------------------------------------
+    // photo slides
     PHOTOS.forEach((p, i) => {
       const slide = document.createElement("div");
       slide.className = "slide slide--photo";
@@ -426,7 +379,7 @@
     let running = [];
     let captionTimer = null;
 
-    // ---- Transitions -------------------------------------------------------
+    // transitions
     function scanIn(slide) {
       const print = slide.querySelector(".print");
       const beam  = slide.querySelector(".track--beam");
@@ -437,7 +390,7 @@
         return;
       }
 
-      // Light warms up at the right edge, travels right → left, then switches off.
+      // light sequence - turns on, travels left, turns off
       const opts = { duration: SCAN_DURATION, easing: "linear" };
       const move = "cubic-bezier(.38,0,.62,1)";
 
@@ -478,7 +431,7 @@
       running.push(a);
     }
 
-    // ---- Caption / counter / arrows ---------------------------------------
+    // captions and arrows
     function updateChrome(delay) {
       clearTimeout(captionTimer);
       captionEl.classList.add("is-hidden");
@@ -496,7 +449,7 @@
       nextBtn.setAttribute("aria-disabled", index === last ? "true" : "false");
     }
 
-    // ---- Navigation --------------------------------------------------------
+    // navigation
     function go(to) {
       if (to < 0 || to > last || to === index) return;
 
@@ -527,14 +480,7 @@
     prevBtn.addEventListener("click", () => go(index - 1));
     nextBtn.addEventListener("click", () => go(index + 1));
 
-    // Keyboard arrows (handy when presenting on a projector)
-    document.addEventListener("keydown", e => {
-      if (e.target.closest("input, textarea, [contenteditable]")) return;
-      if (e.key === "ArrowRight") { go(index + 1); }
-      if (e.key === "ArrowLeft")  { go(index - 1); }
-    });
-
-    // Swipe on touch screens: swipe left = next, swipe right = previous
+    // swiping for touch screens
     let sx = 0, sy = 0, tracking = false;
     stage.addEventListener("touchstart", e => {
       if (e.touches.length !== 1) { tracking = false; return; }
