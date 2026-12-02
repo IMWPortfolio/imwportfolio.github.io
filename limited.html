@@ -2,27 +2,18 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <title>Limited — Ian Wyatt</title>
-  <meta name="description" content="Limited — a series of ceramic works photographed on a flatbed scanner by Ian Wyatt.">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300&family=EB+Garamond&display=swap" rel="stylesheet">
 
   <style>
     :root {
       --bg:    #0a0a0a;
       --ink:   #e9e5dd;
       --muted: #8d887f;
-      --stage-ratio: 1.414;
-      --scan-core: #f7fffc;
-      --scan-glow: rgba(170, 255, 225, 0.55);
-      --scan-haze: rgba(205, 255, 238, 0.30);
-      --pad: clamp(10px, 2vw, 28px);
-      --display: "Cormorant Garamond", Georgia, serif;
-      --text:    "EB Garamond", Georgia, serif;
+      --pad:   20px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -30,12 +21,10 @@
     body {
       background: var(--bg);
       color: var(--ink);
-      font-family: var(--text);
-      font-size: clamp(17px, 0.95rem + 0.3vw, 20px);
-      line-height: 1.65;
+      font-family: "EB Garamond", Georgia, serif;
     }
 
-    /* centerd the carousel on the screen */
+    /* centers the carousel */
     .viewer {
       min-height: 100svh;
       display: flex;
@@ -47,14 +36,13 @@
     .stage {
       position: relative;
       width: 100%;
-      aspect-ratio: var(--stage-ratio);
+      aspect-ratio: 1.414;
       max-height: calc(100svh - 2 * var(--pad));
       container-type: size;
       overflow: hidden;
-      touch-action: pan-y;
     }
 
-    /* slides are stacked - only active one is visible */
+    /* slides are stacked - active one visible */
     .slide {
       position: absolute;
       inset: 0;
@@ -68,76 +56,30 @@
     /* title slide */
     .title-card { text-align: center; }
     .title {
-      font-family: var(--display);
+      font-family: "Cormorant Garamond", Georgia, serif;
       font-weight: 300;
-      font-size: clamp(3.6rem, 13cqw, 11rem);
-      line-height: 0.95;
+      font-size: 13cqw;
       letter-spacing: 0.04em;
     }
-    .rule {
-      width: clamp(40px, 6cqw, 90px);
-      height: 1px;
-      background: var(--muted);
-      margin: clamp(18px, 4cqh, 40px) auto;
-    }
-    .byline, .context {
-      font-variant: small-caps;
-      letter-spacing: 0.16em;
-      color: var(--muted);
-      font-size: clamp(14px, 0.8rem + 0.4vw, 19px);
-    }
-    .byline { color: var(--ink); }
+    .byline { font-variant: small-caps; letter-spacing: 0.16em; color: var(--muted); }
 
-    /* text slides */
-    .text-card {
-      max-width: 36rem;
-      max-height: 100%;
-      overflow-y: auto;
-      padding: 0 clamp(48px, 8vw, 96px);
+    /* photo slide */
+    .frame { position: relative; }
+    .frame img {
+      display: block;
+      max-width: 100cqw;
+      max-height: 100cqh;
     }
-    .text-card p + p { margin-top: 1.1em; }
 
-    /* photo slides */
-    .frame {
-      --ar: 1.414;
-      position: relative;
-      aspect-ratio: var(--ar);
-      width: min(100cqw, 100cqh * var(--ar));
-    }
-    .print { position: absolute; inset: 0; }
-    .print img { display: block; width: 100%; height: 100%; }
-
-    /* scanner light */
-    .track {
+    /* scanner bar */
+    .bar {
       position: absolute;
       top: 0;
       bottom: 0;
-      width: 100%;
-      pointer-events: none;
-      opacity: 0;
-    }
-    .track::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 0;
-    }
-    .track--haze::before {
-      width: 22%;
-      background: linear-gradient(to right, var(--scan-haze), transparent);
-    }
-    .track--beam::before {
-      top: -1.5%;
-      bottom: -1.5%;
-      left: -1px;
+      left: 100%;
       width: 2px;
-      background: var(--scan-core);
-      box-shadow:
-        0 0 4px 1px #ffffff,
-        0 0 14px 3px var(--scan-glow),
-        0 0 46px 10px rgba(130, 255, 210, 0.20),
-        0 0 120px 30px rgba(130, 255, 210, 0.07);
+      background: white;
+      opacity: 0;
     }
 
     /* arrows */
@@ -146,199 +88,94 @@
       top: 0;
       bottom: 0;
       z-index: 5;
-      width: clamp(40px, 5vw, 64px);
+      width: 50px;
       background: none;
       border: 0;
       color: var(--ink);
-      opacity: 0.4;
+      font-size: 32px;
+      opacity: 0.5;
       cursor: pointer;
-      transition: opacity 0.35s;
-      filter: drop-shadow(0 0 6px rgba(0, 0, 0, 0.8));
     }
     .nav:hover { opacity: 1; }
     .nav--prev { left: 0; }
     .nav--next { right: 0; }
-    .nav svg { width: 42%; }
-    .nav[aria-disabled="true"] { opacity: 0; pointer-events: none; }
+    .nav:disabled { visibility: hidden; }
   </style>
 </head>
 <body>
 
   <main class="viewer">
-    <div class="stage" id="stage" aria-label="Limited">
-      <div id="slides">
-        <div class="slide is-active">
-          <div class="title-card">
-            <h1 class="title">Limited</h1>
-            <div class="rule" aria-hidden="true"></div>
-            <p class="byline">Ian Wyatt</p>
-            <p class="context">2026</p>
-          </div>
+    <div class="stage" id="stage">
+
+      <!-- title slide -->
+      <div class="slide is-active">
+        <div class="title-card">
+          <h1 class="title">Limited</h1>
+          <p class="byline">Ian Wyatt · 2026</p>
         </div>
       </div>
 
-      <button class="nav nav--prev" id="prev" type="button" aria-label="Previous" aria-disabled="true">
-        <svg viewBox="0 0 24 48" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M20 2 L4 24 L20 46"/></svg>
-      </button>
-      <button class="nav nav--next" id="next" type="button" aria-label="Next">
-        <svg viewBox="0 0 24 48" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M4 2 L20 24 L4 46"/></svg>
-      </button>
+      <!-- slide 1 -->
+      <div class="slide slide--photo">
+        <div class="frame">
+          <img src="images/limited1.jpg" alt="limited1" draggable="false">
+          <div class="bar"></div>
+        </div>
+      </div>
+
+      <button class="nav nav--prev" id="prev" aria-label="Previous" disabled>&lsaquo;</button>
+      <button class="nav nav--next" id="next" aria-label="Next">&rsaquo;</button>
     </div>
   </main>
 
   <script>
+    const SCAN_DURATION = 2600;   // scan speed (milliseconds for some reason)
+    const FADE          = 450;    // fade speed
 
-  // slides (after title)
-  const SLIDES = [
-    { text: "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p><p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>" },
-
-    { src: "images/limited1.jpg", alt: "limited1" },
-    { text: "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus posuere velit aliquet.</p>" },
-
-    { src: "images/limited2.jpg", alt: "limited2" },
-    { text: "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean lacinia bibendum nulla sed consectetur.</p>" },
-
-    { src: "images/limited3.jpg", alt: "limited3" },
-    { text: "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam quis risus eget urna mollis ornare vel eu leo.</p>" },
-
-    { src: "images/limited4.jpg", alt: "limited4" },
-    { text: "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum id ligula porta felis euismod semper.</p>" },
-
-    { src: "images/limited5.jpg", alt: "limited5" },
-    { text: "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam porta sem malesuada magna mollis euismod.</p>" },
-
-    { src: "images/limited6.jpg", alt: "limited6" },
-    { text: "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed posuere consectetur est at lobortis.</p>" },
-
-    { src: "images/limited7.jpg", alt: "limited7" },
-    { text: "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cum sociis natoque penatibus et magnis dis parturient montes.</p>" },
-  ];
-
-  const SCAN_DURATION = 2600;   // scan light speed (in milliseconds)
-  const FADE_OUT      = 450;    // fade speed
-
-  const RESPECT_REDUCE_MOTION = false;
-
-  (() => {
-    const slidesEl  = document.getElementById("slides");
-    const stage     = document.getElementById("stage");
-    const prevBtn   = document.getElementById("prev");
-    const nextBtn   = document.getElementById("next");
-    const reduceMotion = RESPECT_REDUCE_MOTION
-      ? window.matchMedia("(prefers-reduced-motion: reduce)")
-      : { matches: false };
-
-    // build the photo and text slides
-    SLIDES.forEach(item => {
-      const slide = document.createElement("div");
-      slide.setAttribute("aria-hidden", "true");
-
-      if (item.src) {
-        slide.className = "slide slide--photo";
-        slide.innerHTML = `
-          <div class="frame">
-            <div class="print">
-              <img src="${item.src}" alt="${item.alt}" draggable="false">
-              <div class="track track--haze"></div>
-            </div>
-            <div class="track track--beam"></div>
-          </div>`;
-
-        // size frame to photo's proportions once it loads
-        const frame = slide.querySelector(".frame");
-        const img   = slide.querySelector("img");
-        img.addEventListener("load", () => {
-          frame.style.setProperty("--ar", img.naturalWidth / img.naturalHeight);
-        });
-      } else {
-        slide.className = "slide slide--text";
-        slide.innerHTML = `<div class="text-card">${item.text}</div>`;
-      }
-
-      slidesEl.appendChild(slide);
-    });
-
-    const slides = Array.from(slidesEl.querySelectorAll(".slide"));
-    const last = slides.length - 1;
+    const slides  = document.querySelectorAll(".slide");
+    const prevBtn = document.getElementById("prev");
+    const nextBtn = document.getElementById("next");
+    const stage   = document.getElementById("stage");
     let index = 0;
-    let running = [];
 
-    // transitions
+    // scan - photo uncovered from right to left with the light bar (figure out acceleration/deceleration)
     function scanIn(slide) {
-      const print = slide.querySelector(".print");
-      const beam  = slide.querySelector(".track--beam");
-      const haze  = slide.querySelector(".track--haze");
+      const img = slide.querySelector("img");
+      const bar = slide.querySelector(".bar");
+      const timing = { duration: SCAN_DURATION, easing: "linear" };
 
-      if (reduceMotion.matches) {
-        running.push(slide.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, easing: "ease" }));
-        return;
-      }
+      img.animate([
+        { clipPath: "inset(0 0 0 100%)" },   // all hidden
+        { clipPath: "inset(0 0 0 0%)" }      // all showing
+      ], timing);
 
-      // light sequence - turns on, travels left, turns off
-      const opts = { duration: SCAN_DURATION, easing: "linear" };
-      const move = "cubic-bezier(.38,0,.62,1)";
-
-      running.push(
-        print.animate([
-          { clipPath: "inset(0 0 0 100%)", offset: 0 },
-          { clipPath: "inset(0 0 0 100%)", offset: 0.07, easing: move },
-          { clipPath: "inset(0 0 0 0%)",   offset: 0.93 },
-          { clipPath: "inset(0 0 0 0%)",   offset: 1 }
-        ], opts),
-
-        beam.animate([
-          { left: "100%", opacity: 0, offset: 0 },
-          { left: "100%", opacity: 1, offset: 0.07, easing: move },
-          { left: "0%",   opacity: 1, offset: 0.93 },
-          { left: "0%",   opacity: 0, offset: 1 }
-        ], opts),
-
-        haze.animate([
-          { left: "100%", opacity: 0, offset: 0 },
-          { left: "100%", opacity: 1, offset: 0.07, easing: move },
-          { left: "0%",   opacity: 1, offset: 0.93 },
-          { left: "0%",   opacity: 0, offset: 1 }
-        ], opts)
-      );
+      bar.animate([
+        { left: "100%", opacity: 1 },        // right edge
+        { left: "0%",   opacity: 1 }         // left edge
+      ], timing);
     }
 
     function fadeIn(slide) {
-      running.push(slide.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700, easing: "ease" }));
+      slide.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700 });
     }
 
     function fadeOut(slide) {
       slide.classList.add("is-leaving");
-      const a = slide.animate([{ opacity: 1 }, { opacity: 0 }], { duration: FADE_OUT, easing: "ease-out", fill: "forwards" });
-      const done = () => { slide.classList.remove("is-leaving"); a.cancel(); };
-      a.onfinish = done;
-      a.oncancel = () => slide.classList.remove("is-leaving");
-      running.push(a);
+      const a = slide.animate([{ opacity: 1 }, { opacity: 0 }], { duration: FADE });
+      a.onfinish = () => slide.classList.remove("is-leaving");
     }
 
-    // hide the left arrow on the first slide and the right arrow on the last
-    function updateArrows() {
-      prevBtn.setAttribute("aria-disabled", index === 0 ? "true" : "false");
-      nextBtn.setAttribute("aria-disabled", index === last ? "true" : "false");
-    }
-
-    // navigation
+    // move to another slide
     function go(to) {
-      if (to < 0 || to > last || to === index) return;
-
-      running.forEach(a => a.cancel());
-      running = [];
-      slides.forEach(s => s.classList.remove("is-leaving"));
+      if (to < 0 || to >= slides.length || to === index) return;
 
       const from = slides[index];
       const next = slides[to];
       index = to;
 
       from.classList.remove("is-active");
-      from.setAttribute("aria-hidden", "true");
       fadeOut(from);
-
       next.classList.add("is-active");
-      next.removeAttribute("aria-hidden");
 
       if (next.classList.contains("slide--photo")) {
         scanIn(next);
@@ -346,30 +183,22 @@
         fadeIn(next);
       }
 
-      updateArrows();
+      // hide nav arrows at start and end (rework to make arrow restart at end)
+      prevBtn.disabled = (index === 0);
+      nextBtn.disabled = (index === slides.length - 1);
     }
 
     prevBtn.addEventListener("click", () => go(index - 1));
     nextBtn.addEventListener("click", () => go(index + 1));
 
-    // swiping for touch screens
-    let sx = 0, sy = 0, tracking = false;
-    stage.addEventListener("touchstart", e => {
-      if (e.touches.length !== 1) { tracking = false; return; }
-      sx = e.touches[0].clientX; sy = e.touches[0].clientY; tracking = true;
-    }, { passive: true });
+    // touch screen stuff
+    let startX = 0;
+    stage.addEventListener("touchstart", e => { startX = e.touches[0].clientX; });
     stage.addEventListener("touchend", e => {
-      if (!tracking) return;
-      tracking = false;
-      const t = e.changedTouches[0];
-      const dx = t.clientX - sx, dy = t.clientY - sy;
-      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-        go(dx < 0 ? index + 1 : index - 1);
-      }
-    }, { passive: true });
-
-    updateArrows();
-  })();
+      const dx = e.changedTouches[0].clientX - startX;
+      if (dx < -40) go(index + 1);   // swipe left
+      if (dx >  40) go(index - 1);   // swipe right
+    });
   </script>
 </body>
 </html>
