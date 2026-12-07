@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Limited — Ian Wyatt</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300&family=EB+Garamond&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg:    #0a0a0a;
+      --ink:   #e9e5dd;
+      --muted: #8d887f;
+      --pad:   20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "EB Garamond", Georgia, serif;
+    }
+
+    /* centers the carousel */
+    .viewer {
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      padding: var(--pad);
+    }
+
+    /* carousel area */
+    .stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1.414;
+      max-height: calc(100svh - 2 * var(--pad));
+      container-type: size;
+      overflow: hidden;
+    }
+
+    /* slides are stacked - active one visible */
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      visibility: hidden;
+    }
+    .slide.is-active  { visibility: visible; z-index: 2; }
+    .slide.is-leaving { visibility: visible; z-index: 1; }
+
+    /* title slide */
+    .title-card { text-align: center; }
+    .title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 300;
+      font-size: 13cqw;
+      letter-spacing: 0.04em;
+    }
+    .byline { font-variant: small-caps; letter-spacing: 0.16em; color: var(--muted); }
+
+    /* photo slide */
+    .frame { position: relative; }
+    .frame img {
+      display: block;
+      max-width: 100cqw;
+      max-height: 100cqh;
+    }
+
+    /* scanner bar */
+    .bar {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 100%;
+      width: 2px;
+      background: white;
+      opacity: 0;
+    }
+
+    /* arrows */
+    .nav {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      z-index: 5;
+      width: 50px;
+      background: none;
+      border: 0;
+      color: var(--ink);
+      font-size: 32px;
+      opacity: 0.5;
+      cursor: pointer;
+    }
+    .nav:hover { opacity: 1; }
+    .nav--prev { left: 0; }
+    .nav--next { right: 0; }
+    .nav:disabled { visibility: hidden; }
+  </style>
+</head>
+<body>
+
+  <main class="viewer">
+    <div class="stage" id="stage">
+
+      <!-- title slide -->
+      <div class="slide is-active">
+        <div class="title-card">
+          <h1 class="title">Limited</h1>
+          <p class="byline">Ian Wyatt · 2026</p>
+        </div>
+      </div>
+
+      <!-- slide 1 -->
+      <div class="slide slide--photo">
+        <div class="frame">
+          <img src="images/limited1.jpg" alt="limited1" draggable="false">
+          <div class="bar"></div>
+        </div>
+      </div>
+
+      <button class="nav nav--prev" id="prev" aria-label="Previous" disabled>&lsaquo;</button>
+      <button class="nav nav--next" id="next" aria-label="Next">&rsaquo;</button>
+    </div>
+  </main>
+
+  <script>
+    const SCAN_DURATION = 2600;   // scan speed (milliseconds for some reason)
+    const FADE          = 450;    // fade speed
+
+    const slides  = document.querySelectorAll(".slide");
+    const prevBtn = document.getElementById("prev");
+    const nextBtn = document.getElementById("next");
+    const stage   = document.getElementById("stage");
+    let index = 0;
+
+    // scan - photo uncovered from right to left with the light bar (figure out acceleration/deceleration)
+    function scanIn(slide) {
+      const img = slide.querySelector("img");
+      const bar = slide.querySelector(".bar");
+      const timing = { duration: SCAN_DURATION, easing: "linear" };
+
+      img.animate([
+        { clipPath: "inset(0 0 0 100%)" },   // all hidden
+        { clipPath: "inset(0 0 0 0%)" }      // all showing
+      ], timing);
+
+      bar.animate([
+        { left: "100%", opacity: 1 },        // right edge
+        { left: "0%",   opacity: 1 }         // left edge
+      ], timing);
+    }
+
+    function fadeIn(slide) {
+      slide.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700 });
+    }
+
+    function fadeOut(slide) {
+      slide.classList.add("is-leaving");
+      const a = slide.animate([{ opacity: 1 }, { opacity: 0 }], { duration: FADE });
+      a.onfinish = () => slide.classList.remove("is-leaving");
+    }
+
+    // move to another slide
+    function go(to) {
+      if (to < 0 || to >= slides.length || to === index) return;
+
+      const from = slides[index];
+      const next = slides[to];
+      index = to;
+
+      from.classList.remove("is-active");
+      fadeOut(from);
+      next.classList.add("is-active");
+
+      if (next.classList.contains("slide--photo")) {
+        scanIn(next);
+      } else {
+        fadeIn(next);
+      }
+
+      // hide nav arrows at start and end (rework to make arrow restart at end)
+      prevBtn.disabled = (index === 0);
+      nextBtn.disabled = (index === slides.length - 1);
+    }
+
+    prevBtn.addEventListener("click", () => go(index - 1));
+    nextBtn.addEventListener("click", () => go(index + 1));
+
+    // touch screen stuff
+    let startX = 0;
+    stage.addEventListener("touchstart", e => { startX = e.touches[0].clientX; });
+    stage.addEventListener("touchend", e => {
+      const dx = e.changedTouches[0].clientX - startX;
+      if (dx < -40) go(index + 1);   // swipe left
+      if (dx >  40) go(index - 1);   // swipe right
+    });
+  </script>
+</body>
+</html>
